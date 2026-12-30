@@ -827,19 +827,22 @@ document.getElementById('again').onclick = ()=> show('sMenu');
     var h='<div class="bnpic" role="group" aria-label="Chi gioca?">';
     for(var i=0;i<N;i++)h+='<button type="button" data-n="'+(i+1)+'" aria-label="'+(i+1)+'" style="left:'+(POS[i][0]/13.12).toFixed(2)+'%;--xl:'+((POS[i][0]+411)/21.34).toFixed(2)+'%;top:'+(POS[i][1]/11.99).toFixed(2)+'%">'+(i+1)+'</button>';
     h+='</div><button type="button" class="bnprova" data-n="PROVA">Prova della maestra</button>';
-    h+='<button type="button" class="bnback" id="bnBack" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></button>';
+    h+='<a class="bnback" id="bnBack" href="'+HOME+'" target="'+TGT+'" rel="noopener" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></a>';
     if(BN.icon)h+='<div class="bnicon" style="--c:'+BN.icon[1]+'" aria-hidden="true"><img src="'+BN.icon[0]+'" alt=""></div>';
     open(h,'pic');
-    document.getElementById('bnBack').onclick=function(){if(window.parent!==window&&window.parent.__closeGame){window.parent.__closeGame()}else{try{window.top.location.href=HOME}catch(e){location.href=HOME}}};
+    document.getElementById('bnBack').onclick=goHome;
     Array.prototype.forEach.call(card.querySelectorAll('[data-n]'),function(b){b.onclick=function(){BN.alunno=b.getAttribute('data-n');close();cb&&cb(BN.alunno)}});
   };
   var CUS=null;
+  var TGT=/claude/.test(location.hostname)?'_blank':'_top';
+  function goHome(e){try{if(window.parent!==window&&window.parent.__closeGame){e.preventDefault();window.parent.__closeGame()}}catch(x){}}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#bnHome');if(a)goHome(e)},true);
   function flds(gioco){return CUS?CUS.fields:[[F_NUM,BN.alunno],[F_GIOCO,gioco]]}
   function link(gioco){return (CUS?CUS.form:FORM)+'?'+flds(gioco).map(function(f){return f[0]+'='+encodeURIComponent(f[1])}).join('&')+'&submit=Submit'}
   function after(rifai,msg){
     open('<img class="bnimg" src="'+BABBO+'" alt="">'+(msg?'<p class="bnok">'+msg+'</p>':'')+
       '<div class="bnrow"><button type="button" class="bnbtn g" id="bnAgain"><span class="ic">🔄</span>RIFAI IL GIOCO</button>'+
-      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="_top"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
+      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="'+TGT+'" rel="noopener"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
     document.getElementById('bnAgain').onclick=function(){close();rifai&&rifai()};
   }
   BN.fine=function(gioco,rifai,alunno,custom){
@@ -1747,19 +1750,22 @@ window.addEventListener('resize',fit);fit();
     var h='<div class="bnpic" role="group" aria-label="Chi gioca?">';
     for(var i=0;i<N;i++)h+='<button type="button" data-n="'+(i+1)+'" aria-label="'+(i+1)+'" style="left:'+(POS[i][0]/13.12).toFixed(2)+'%;--xl:'+((POS[i][0]+411)/21.34).toFixed(2)+'%;top:'+(POS[i][1]/11.99).toFixed(2)+'%">'+(i+1)+'</button>';
     h+='</div><button type="button" class="bnprova" data-n="PROVA">Prova della maestra</button>';
-    h+='<button type="button" class="bnback" id="bnBack" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></button>';
+    h+='<a class="bnback" id="bnBack" href="'+HOME+'" target="'+TGT+'" rel="noopener" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></a>';
     if(BN.icon)h+='<div class="bnicon" style="--c:'+BN.icon[1]+'" aria-hidden="true"><img src="'+BN.icon[0]+'" alt=""></div>';
     open(h,'pic');
-    document.getElementById('bnBack').onclick=function(){if(window.parent!==window&&window.parent.__closeGame){window.parent.__closeGame()}else{try{window.top.location.href=HOME}catch(e){location.href=HOME}}};
+    document.getElementById('bnBack').onclick=goHome;
     Array.prototype.forEach.call(card.querySelectorAll('[data-n]'),function(b){b.onclick=function(){BN.alunno=b.getAttribute('data-n');close();cb&&cb(BN.alunno)}});
   };
   var CUS=null;
+  var TGT=/claude/.test(location.hostname)?'_blank':'_top';
+  function goHome(e){try{if(window.parent!==window&&window.parent.__closeGame){e.preventDefault();window.parent.__closeGame()}}catch(x){}}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#bnHome');if(a)goHome(e)},true);
   function flds(gioco){return CUS?CUS.fields:[[F_NUM,BN.alunno],[F_GIOCO,gioco]]}
   function link(gioco){return (CUS?CUS.form:FORM)+'?'+flds(gioco).map(function(f){return f[0]+'='+encodeURIComponent(f[1])}).join('&')+'&submit=Submit'}
   function after(rifai,msg){
     open('<img class="bnimg" src="'+BABBO+'" alt="">'+(msg?'<p class="bnok">'+msg+'</p>':'')+
       '<div class="bnrow"><button type="button" class="bnbtn g" id="bnAgain"><span class="ic">🔄</span>RIFAI IL GIOCO</button>'+
-      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="_top"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
+      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="'+TGT+'" rel="noopener"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
     document.getElementById('bnAgain').onclick=function(){close();rifai&&rifai()};
   }
   BN.fine=function(gioco,rifai,alunno,custom){
@@ -2307,19 +2313,22 @@ renderCast(); setN(6);
     var h='<div class="bnpic" role="group" aria-label="Chi gioca?">';
     for(var i=0;i<N;i++)h+='<button type="button" data-n="'+(i+1)+'" aria-label="'+(i+1)+'" style="left:'+(POS[i][0]/13.12).toFixed(2)+'%;--xl:'+((POS[i][0]+411)/21.34).toFixed(2)+'%;top:'+(POS[i][1]/11.99).toFixed(2)+'%">'+(i+1)+'</button>';
     h+='</div><button type="button" class="bnprova" data-n="PROVA">Prova della maestra</button>';
-    h+='<button type="button" class="bnback" id="bnBack" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></button>';
+    h+='<a class="bnback" id="bnBack" href="'+HOME+'" target="'+TGT+'" rel="noopener" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></a>';
     if(BN.icon)h+='<div class="bnicon" style="--c:'+BN.icon[1]+'" aria-hidden="true"><img src="'+BN.icon[0]+'" alt=""></div>';
     open(h,'pic');
-    document.getElementById('bnBack').onclick=function(){if(window.parent!==window&&window.parent.__closeGame){window.parent.__closeGame()}else{try{window.top.location.href=HOME}catch(e){location.href=HOME}}};
+    document.getElementById('bnBack').onclick=goHome;
     Array.prototype.forEach.call(card.querySelectorAll('[data-n]'),function(b){b.onclick=function(){BN.alunno=b.getAttribute('data-n');close();cb&&cb(BN.alunno)}});
   };
   var CUS=null;
+  var TGT=/claude/.test(location.hostname)?'_blank':'_top';
+  function goHome(e){try{if(window.parent!==window&&window.parent.__closeGame){e.preventDefault();window.parent.__closeGame()}}catch(x){}}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#bnHome');if(a)goHome(e)},true);
   function flds(gioco){return CUS?CUS.fields:[[F_NUM,BN.alunno],[F_GIOCO,gioco]]}
   function link(gioco){return (CUS?CUS.form:FORM)+'?'+flds(gioco).map(function(f){return f[0]+'='+encodeURIComponent(f[1])}).join('&')+'&submit=Submit'}
   function after(rifai,msg){
     open('<img class="bnimg" src="'+BABBO+'" alt="">'+(msg?'<p class="bnok">'+msg+'</p>':'')+
       '<div class="bnrow"><button type="button" class="bnbtn g" id="bnAgain"><span class="ic">🔄</span>RIFAI IL GIOCO</button>'+
-      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="_top"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
+      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="'+TGT+'" rel="noopener"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
     document.getElementById('bnAgain').onclick=function(){close();rifai&&rifai()};
   }
   BN.fine=function(gioco,rifai,alunno,custom){
@@ -2940,19 +2949,22 @@ renderSetup();
     var h='<div class="bnpic" role="group" aria-label="Chi gioca?">';
     for(var i=0;i<N;i++)h+='<button type="button" data-n="'+(i+1)+'" aria-label="'+(i+1)+'" style="left:'+(POS[i][0]/13.12).toFixed(2)+'%;--xl:'+((POS[i][0]+411)/21.34).toFixed(2)+'%;top:'+(POS[i][1]/11.99).toFixed(2)+'%">'+(i+1)+'</button>';
     h+='</div><button type="button" class="bnprova" data-n="PROVA">Prova della maestra</button>';
-    h+='<button type="button" class="bnback" id="bnBack" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></button>';
+    h+='<a class="bnback" id="bnBack" href="'+HOME+'" target="'+TGT+'" rel="noopener" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></a>';
     if(BN.icon)h+='<div class="bnicon" style="--c:'+BN.icon[1]+'" aria-hidden="true"><img src="'+BN.icon[0]+'" alt=""></div>';
     open(h,'pic');
-    document.getElementById('bnBack').onclick=function(){if(window.parent!==window&&window.parent.__closeGame){window.parent.__closeGame()}else{try{window.top.location.href=HOME}catch(e){location.href=HOME}}};
+    document.getElementById('bnBack').onclick=goHome;
     Array.prototype.forEach.call(card.querySelectorAll('[data-n]'),function(b){b.onclick=function(){BN.alunno=b.getAttribute('data-n');close();cb&&cb(BN.alunno)}});
   };
   var CUS=null;
+  var TGT=/claude/.test(location.hostname)?'_blank':'_top';
+  function goHome(e){try{if(window.parent!==window&&window.parent.__closeGame){e.preventDefault();window.parent.__closeGame()}}catch(x){}}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#bnHome');if(a)goHome(e)},true);
   function flds(gioco){return CUS?CUS.fields:[[F_NUM,BN.alunno],[F_GIOCO,gioco]]}
   function link(gioco){return (CUS?CUS.form:FORM)+'?'+flds(gioco).map(function(f){return f[0]+'='+encodeURIComponent(f[1])}).join('&')+'&submit=Submit'}
   function after(rifai,msg){
     open('<img class="bnimg" src="'+BABBO+'" alt="">'+(msg?'<p class="bnok">'+msg+'</p>':'')+
       '<div class="bnrow"><button type="button" class="bnbtn g" id="bnAgain"><span class="ic">🔄</span>RIFAI IL GIOCO</button>'+
-      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="_top"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
+      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="'+TGT+'" rel="noopener"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
     document.getElementById('bnAgain').onclick=function(){close();rifai&&rifai()};
   }
   BN.fine=function(gioco,rifai,alunno,custom){
@@ -3515,19 +3527,22 @@ select:focus-visible, button.btn:focus-visible { outline: 3px solid var(--select
     var h='<div class="bnpic" role="group" aria-label="Chi gioca?">';
     for(var i=0;i<N;i++)h+='<button type="button" data-n="'+(i+1)+'" aria-label="'+(i+1)+'" style="left:'+(POS[i][0]/13.12).toFixed(2)+'%;--xl:'+((POS[i][0]+411)/21.34).toFixed(2)+'%;top:'+(POS[i][1]/11.99).toFixed(2)+'%">'+(i+1)+'</button>';
     h+='</div><button type="button" class="bnprova" data-n="PROVA">Prova della maestra</button>';
-    h+='<button type="button" class="bnback" id="bnBack" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></button>';
+    h+='<a class="bnback" id="bnBack" href="'+HOME+'" target="'+TGT+'" rel="noopener" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></a>';
     if(BN.icon)h+='<div class="bnicon" style="--c:'+BN.icon[1]+'" aria-hidden="true"><img src="'+BN.icon[0]+'" alt=""></div>';
     open(h,'pic');
-    document.getElementById('bnBack').onclick=function(){if(window.parent!==window&&window.parent.__closeGame){window.parent.__closeGame()}else{try{window.top.location.href=HOME}catch(e){location.href=HOME}}};
+    document.getElementById('bnBack').onclick=goHome;
     Array.prototype.forEach.call(card.querySelectorAll('[data-n]'),function(b){b.onclick=function(){BN.alunno=b.getAttribute('data-n');close();cb&&cb(BN.alunno)}});
   };
   var CUS=null;
+  var TGT=/claude/.test(location.hostname)?'_blank':'_top';
+  function goHome(e){try{if(window.parent!==window&&window.parent.__closeGame){e.preventDefault();window.parent.__closeGame()}}catch(x){}}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#bnHome');if(a)goHome(e)},true);
   function flds(gioco){return CUS?CUS.fields:[[F_NUM,BN.alunno],[F_GIOCO,gioco]]}
   function link(gioco){return (CUS?CUS.form:FORM)+'?'+flds(gioco).map(function(f){return f[0]+'='+encodeURIComponent(f[1])}).join('&')+'&submit=Submit'}
   function after(rifai,msg){
     open('<img class="bnimg" src="'+BABBO+'" alt="">'+(msg?'<p class="bnok">'+msg+'</p>':'')+
       '<div class="bnrow"><button type="button" class="bnbtn g" id="bnAgain"><span class="ic">🔄</span>RIFAI IL GIOCO</button>'+
-      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="_top"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
+      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="'+TGT+'" rel="noopener"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
     document.getElementById('bnAgain').onclick=function(){close();rifai&&rifai()};
   }
   BN.fine=function(gioco,rifai,alunno,custom){
@@ -4299,19 +4314,22 @@ new MutationObserver(()=>{const e=document.getElementById('fine-n');e.classList.
     var h='<div class="bnpic" role="group" aria-label="Chi gioca?">';
     for(var i=0;i<N;i++)h+='<button type="button" data-n="'+(i+1)+'" aria-label="'+(i+1)+'" style="left:'+(POS[i][0]/13.12).toFixed(2)+'%;--xl:'+((POS[i][0]+411)/21.34).toFixed(2)+'%;top:'+(POS[i][1]/11.99).toFixed(2)+'%">'+(i+1)+'</button>';
     h+='</div><button type="button" class="bnprova" data-n="PROVA">Prova della maestra</button>';
-    h+='<button type="button" class="bnback" id="bnBack" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></button>';
+    h+='<a class="bnback" id="bnBack" href="'+HOME+'" target="'+TGT+'" rel="noopener" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></a>';
     if(BN.icon)h+='<div class="bnicon" style="--c:'+BN.icon[1]+'" aria-hidden="true"><img src="'+BN.icon[0]+'" alt=""></div>';
     open(h,'pic');
-    document.getElementById('bnBack').onclick=function(){if(window.parent!==window&&window.parent.__closeGame){window.parent.__closeGame()}else{try{window.top.location.href=HOME}catch(e){location.href=HOME}}};
+    document.getElementById('bnBack').onclick=goHome;
     Array.prototype.forEach.call(card.querySelectorAll('[data-n]'),function(b){b.onclick=function(){BN.alunno=b.getAttribute('data-n');close();cb&&cb(BN.alunno)}});
   };
   var CUS=null;
+  var TGT=/claude/.test(location.hostname)?'_blank':'_top';
+  function goHome(e){try{if(window.parent!==window&&window.parent.__closeGame){e.preventDefault();window.parent.__closeGame()}}catch(x){}}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#bnHome');if(a)goHome(e)},true);
   function flds(gioco){return CUS?CUS.fields:[[F_NUM,BN.alunno],[F_GIOCO,gioco]]}
   function link(gioco){return (CUS?CUS.form:FORM)+'?'+flds(gioco).map(function(f){return f[0]+'='+encodeURIComponent(f[1])}).join('&')+'&submit=Submit'}
   function after(rifai,msg){
     open('<img class="bnimg" src="'+BABBO+'" alt="">'+(msg?'<p class="bnok">'+msg+'</p>':'')+
       '<div class="bnrow"><button type="button" class="bnbtn g" id="bnAgain"><span class="ic">🔄</span>RIFAI IL GIOCO</button>'+
-      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="_top"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
+      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="'+TGT+'" rel="noopener"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
     document.getElementById('bnAgain').onclick=function(){close();rifai&&rifai()};
   }
   BN.fine=function(gioco,rifai,alunno,custom){
@@ -4976,8 +4994,8 @@ function gameHunt(){
     $('#hgrid').querySelectorAll('.cell').forEach(b=>b.onclick=()=>{const c=cells[b.dataset.i];
       if(b.classList.contains('found'))return;
       if(isT(c)){b.classList.add('found');b.style.background=COL[c];b.style.borderColor=COL[c];got++;tick();speak(c);upd();
-        if(got>=need){good();confetti();praise();$('#hsend').innerHTML=sendHTML('Caccia alle vocali ('+(target==='TUTTE'?'tutte':target)+')',got,ko);bindSend();
-          if(STUDENT)setTimeout(()=>speak('Tocca la busta verde per consegnare alla maestra.'),600);}}
+        if(got>=need){good();confetti();praise();const gN='Caccia alle vocali ('+(target==='TUTTE'?'tutte':target)+')';
+          if(STUDENT){setTimeout(()=>speak(STUDENT!=='Prova'?'Tocca il pulsante per consegnare a Babbo Natale.':'Hai finito!'),600);setTimeout(()=>window.BN.fine(gN,build,STUDENT==='Prova'?'PROVA':String(STUDENT),{form:FORM,fields:[[F_ALUNNO,nomeAl(STUDENT)],[F_GIOCO,'Vocali · '+gN],[F_PUNTI,String(got)],[F_ERRORI,String(ko)]]}),1500);}}}
       else{ko++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),500);bad();}});
   };
   const chips=['TUTTE',...VOW];
@@ -5137,19 +5155,22 @@ home();
     var h='<div class="bnpic" role="group" aria-label="Chi gioca?">';
     for(var i=0;i<N;i++)h+='<button type="button" data-n="'+(i+1)+'" aria-label="'+(i+1)+'" style="left:'+(POS[i][0]/13.12).toFixed(2)+'%;--xl:'+((POS[i][0]+411)/21.34).toFixed(2)+'%;top:'+(POS[i][1]/11.99).toFixed(2)+'%">'+(i+1)+'</button>';
     h+='</div><button type="button" class="bnprova" data-n="PROVA">Prova della maestra</button>';
-    h+='<button type="button" class="bnback" id="bnBack" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></button>';
+    h+='<a class="bnback" id="bnBack" href="'+HOME+'" target="'+TGT+'" rel="noopener" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></a>';
     if(BN.icon)h+='<div class="bnicon" style="--c:'+BN.icon[1]+'" aria-hidden="true"><img src="'+BN.icon[0]+'" alt=""></div>';
     open(h,'pic');
-    document.getElementById('bnBack').onclick=function(){if(window.parent!==window&&window.parent.__closeGame){window.parent.__closeGame()}else{try{window.top.location.href=HOME}catch(e){location.href=HOME}}};
+    document.getElementById('bnBack').onclick=goHome;
     Array.prototype.forEach.call(card.querySelectorAll('[data-n]'),function(b){b.onclick=function(){BN.alunno=b.getAttribute('data-n');close();cb&&cb(BN.alunno)}});
   };
   var CUS=null;
+  var TGT=/claude/.test(location.hostname)?'_blank':'_top';
+  function goHome(e){try{if(window.parent!==window&&window.parent.__closeGame){e.preventDefault();window.parent.__closeGame()}}catch(x){}}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#bnHome');if(a)goHome(e)},true);
   function flds(gioco){return CUS?CUS.fields:[[F_NUM,BN.alunno],[F_GIOCO,gioco]]}
   function link(gioco){return (CUS?CUS.form:FORM)+'?'+flds(gioco).map(function(f){return f[0]+'='+encodeURIComponent(f[1])}).join('&')+'&submit=Submit'}
   function after(rifai,msg){
     open('<img class="bnimg" src="'+BABBO+'" alt="">'+(msg?'<p class="bnok">'+msg+'</p>':'')+
       '<div class="bnrow"><button type="button" class="bnbtn g" id="bnAgain"><span class="ic">🔄</span>RIFAI IL GIOCO</button>'+
-      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="_top"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
+      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="'+TGT+'" rel="noopener"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
     document.getElementById('bnAgain').onclick=function(){close();rifai&&rifai()};
   }
   BN.fine=function(gioco,rifai,alunno,custom){
@@ -5858,19 +5879,22 @@ home();
     var h='<div class="bnpic" role="group" aria-label="Chi gioca?">';
     for(var i=0;i<N;i++)h+='<button type="button" data-n="'+(i+1)+'" aria-label="'+(i+1)+'" style="left:'+(POS[i][0]/13.12).toFixed(2)+'%;--xl:'+((POS[i][0]+411)/21.34).toFixed(2)+'%;top:'+(POS[i][1]/11.99).toFixed(2)+'%">'+(i+1)+'</button>';
     h+='</div><button type="button" class="bnprova" data-n="PROVA">Prova della maestra</button>';
-    h+='<button type="button" class="bnback" id="bnBack" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></button>';
+    h+='<a class="bnback" id="bnBack" href="'+HOME+'" target="'+TGT+'" rel="noopener" aria-label="Torna ai giochi della prima"><img src="'+BANNER+'" alt=""></a>';
     if(BN.icon)h+='<div class="bnicon" style="--c:'+BN.icon[1]+'" aria-hidden="true"><img src="'+BN.icon[0]+'" alt=""></div>';
     open(h,'pic');
-    document.getElementById('bnBack').onclick=function(){if(window.parent!==window&&window.parent.__closeGame){window.parent.__closeGame()}else{try{window.top.location.href=HOME}catch(e){location.href=HOME}}};
+    document.getElementById('bnBack').onclick=goHome;
     Array.prototype.forEach.call(card.querySelectorAll('[data-n]'),function(b){b.onclick=function(){BN.alunno=b.getAttribute('data-n');close();cb&&cb(BN.alunno)}});
   };
   var CUS=null;
+  var TGT=/claude/.test(location.hostname)?'_blank':'_top';
+  function goHome(e){try{if(window.parent!==window&&window.parent.__closeGame){e.preventDefault();window.parent.__closeGame()}}catch(x){}}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#bnHome');if(a)goHome(e)},true);
   function flds(gioco){return CUS?CUS.fields:[[F_NUM,BN.alunno],[F_GIOCO,gioco]]}
   function link(gioco){return (CUS?CUS.form:FORM)+'?'+flds(gioco).map(function(f){return f[0]+'='+encodeURIComponent(f[1])}).join('&')+'&submit=Submit'}
   function after(rifai,msg){
     open('<img class="bnimg" src="'+BABBO+'" alt="">'+(msg?'<p class="bnok">'+msg+'</p>':'')+
       '<div class="bnrow"><button type="button" class="bnbtn g" id="bnAgain"><span class="ic">🔄</span>RIFAI IL GIOCO</button>'+
-      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="_top"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
+      '<a class="bnbtn b" id="bnHome" href="'+HOME+'" target="'+TGT+'" rel="noopener"><img class="bnhb" src="'+BANNER+'" alt="">TORNA AI GIOCHI</a></div>');
     document.getElementById('bnAgain').onclick=function(){close();rifai&&rifai()};
   }
   BN.fine=function(gioco,rifai,alunno,custom){
